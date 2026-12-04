@@ -62,7 +62,7 @@ function extra_file_handles.openRead(path, is_data)
     expect(1, separator, "string", "nil")
     attempt_closed()
 
-    separator = separator or '\n'
+    separator = separator or '\r?\n'
 
     if self.cursor > self.len then
       return nil
@@ -149,7 +149,7 @@ function extra_file_handles.openRead(path, is_data)
     expect(1, separator, "string", "nil")
     attempt_closed()
 
-    separator = separator or '\n'
+    separator = separator or '\r?\n'
 
     local lines = {}
     while true do
@@ -171,7 +171,7 @@ function extra_file_handles.openRead(path, is_data)
     expect(1, separator, "string", "nil")
     attempt_closed()
 
-    separator = separator or '\n'
+    separator = separator or '\r?\n'
 
     return function()
       return self:readLine(separator)
